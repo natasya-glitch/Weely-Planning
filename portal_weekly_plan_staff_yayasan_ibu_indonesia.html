@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Weekly Plan Staff — Yayasan Ibu Indonesia</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#FAF6EF',
+              200: '#F3ECE0',
+              300: '#E6DCCB',
+            },
+            tealsoft: {
+              50: '#EEF7F6',
+              100: '#D5ECE9',
+              200: '#AED9D3',
+              500: '#2A857C',
+              600: '#1F6E66',
+              700: '#185751',
+              800: '#13443F',
+              900: '#0E3330',
+            },
+            terracotta: {
+              50: '#FDF3F0',
+              100: '#FAE3DC',
+              200: '#F4C4B6',
+              500: '#D96B4E',
+              600: '#C45538',
+              700: '#A34229',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FAF6EF;
+      color: #26231F;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .modal-backdrop {
+      background-color: rgba(24, 34, 32, 0.52);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.2s ease;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F3ECE0;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #C9BFA9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #A69A84;
+    }
+
+    @keyframes pulse-gentle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .animate-pulse-gentle {
+      animation: pulse-gentle 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-tealsoft-200 selection:text-tealsoft-900">
+
+  <!-- ==================== TOP HEADER & WEEK SELECTOR ==================== -->
+  <header class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur-md border-b border-cream-300/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
+      <!-- Baris 1: Identitas Yayasan, Profil Staff & Tombol Utama -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Logo & Nama Yayasan -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-tealsoft-700 via-tealsoft-600 to-terracotta-500 flex items-center justify-center shadow-md shadow-tealsoft-800/15 shrink-0">
+            <!-- Emblem SVG Yayasan Ibu Indonesia -->
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21c-4.5-3.2-8-6.8-8-11.2A4.8 4.8 0 0 1 8.8 5c1.5 0 2.6.7 3.2 1.7C12.6 5.7 13.7 5 15.2 5A4.8 4.8 0 0 1 20 9.8c0 4.4-3.5 8-8 11.2Z" fill="rgba(255,255,255,0.2)"/>
+              <path d="M12 16.5v-5.5" />
+              <path d="M12 12.5c1.7-1.4 3.3-1.4 4.3-1.4 0 1.7-.8 3-2.6 3.5" />
+              <path d="M12 14c-1.7-1.4-3.3-1.4-4.3-1.4 0 1.7.8 3 2.6 3.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-extrabold text-base sm:text-lg text-stone-900 tracking-tight leading-tight">
+                Portal Weekly Plan Staff — Yayasan Ibu Indonesia
+              </h1>
+              <span id="syncBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-tealsoft-50 text-tealsoft-700 border border-tealsoft-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-tealsoft-500 animate-pulse-gentle"></span>
+                <span id="syncText">Sinkronisasi Aktif</span>
+              </span>
+            </div>
+            <p class="text-xs text-stone-500 font-medium mt-0.5">
+              Koordinasi Rencana Kerja Mingguan Lintas Posisi & Program
+            </p>
+          </div>
+        </div>
+
+        <!-- Kanan: Profil Staff & Tombol + Tambah Weekly Plan -->
+        <div class="flex items-center gap-2.5 ml-auto sm:ml-0">
+          <!-- Tombol Profil Staff -->
+          <button
+            id="btnOpenProfile"
+            type="button"
+            class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-cream-100 hover:bg-cream-200/80 border border-cream-300 transition text-left group cursor-pointer"
+            title="Atur Profil Nama & Posisi Staff"
+          >
+            <div id="headerAvatar" class="w-8 h-8 rounded-lg bg-gradient-to-br from-terracotta-500 to-terracotta-600 text-white font-bold text-xs flex items-center justify-center shadow-2xs shrink-0">
+              ST
+            </div>
+            <div class="hidden md:block leading-tight">
+              <div id="headerStaffName" class="text-xs font-bold text-stone-800 group-hover:text-tealsoft-700 transition">
+                Staff Yayasan
+              </div>
+              <div id="headerStaffPosition" class="text-[11px] text-stone-500 truncate max-w-[190px]">
+                Atur Posisi Staff
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-stone-400 group-hover:text-stone-600 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Tombol Utama: + Tambah Weekly Plan -->
+          <button
+            id="btnOpenAddModal"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 active:scale-[0.99] text-white font-bold text-xs sm:text-sm shadow-sm shadow-terracotta-600/20 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>+ Tambah Weekly Plan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Baris 2: Pemilih Minggu (Week Selector) & Aksi Cepat -->
+      <div class="pt-2.5 border-t border-cream-200/90 flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Week Selector Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center rounded-xl bg-cream-100 border border-cream-300 p-1 shadow-2xs">
+            <button
+              id="btnPrevWeek"
+              type="button"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:bg-white text-stone-700 text-xs font-semibold transition cursor-pointer"
+              title="Minggu Sebelumnya"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <polyline points="15 18 9 12 15 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="hidden sm:inline">Sebelumnya</span>
+            </button>
+
+            <div class="px-3 py-1 flex items-center gap-2 border-x border-cream-300/80">
+              <svg class="w-4 h-4 text-tealsoft-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <select
+                id="weekSelectorDropdown"
+                aria-label="Pilih Periode Minggu"
+                class="bg-transparent text-xs sm:text-sm font-bold text-stone-900 focus:outline-none cursor-pointer"
+              >
+                <!-- Diisi otomatis via JavaScript -->
+              </select>
+            </div>
+
+            <button
+              id="btnNextWeek"
+              type="button"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:bg-white text-stone-700 text-xs font-semibold transition cursor-pointer"
+              title="Minggu Berikutnya"
+            >
+              <span class="hidden sm:inline">Berikutnya</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <polyline points="9 18 15 12 9 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <button
+            id="btnThisWeek"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-bold text-tealsoft-800 bg-tealsoft-100/80 hover:bg-tealsoft-200/70 border border-tealsoft-200 transition cursor-pointer"
+          >
+            Minggu Ini
+          </button>
+        </div>
+
+        <!-- Kanan: Tombol Contoh Data & Salin Rekap WhatsApp -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnSeedSampleTop"
+            type="button"
+            class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-terracotta-700 bg-terracotta-50 hover:bg-terracotta-100 border border-terracotta-200 transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+            </svg>
+            <span>Isi Contoh Data 6 Posisi</span>
+          </button>
+
+          <button
+            id="btnCopyWhatsApp"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-tealsoft-700 hover:bg-tealsoft-800 shadow-2xs transition cursor-pointer"
+          >
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Salin Rekap WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== BANNER LENGKAPI PROFIL ==================== -->
+  <div id="profileBanner" class="hidden bg-terracotta-50 border-b border-terracotta-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm text-terracotta-700">
+        <span class="w-6 h-6 rounded-lg bg-terracotta-500/15 text-terracotta-600 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <span>
+          <strong>Halo Tim Yayasan Ibu Indonesia!</strong> Atur <strong>Nama Lengkap & Posisi Jabatan</strong> Anda agar otomatis terisi saat membuat rencana kerja.
+        </span>
+      </div>
+      <button
+        id="btnBannerProfile"
+        type="button"
+        class="px-3 py-1.5 rounded-lg bg-terracotta-600 hover:bg-terracotta-700 text-white text-xs font-bold transition shadow-2xs cursor-pointer"
+      >
+        Atur Profil Saya
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 1. KARTU RINGKASAN PROGRES MINGGUAN -->
+    <section aria-label="Ringkasan Progres Mingguan" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- Total Rencana -->
+      <div class="bg-white rounded-2xl p-5 border border-cream-300/90 shadow-2xs flex flex-col justify-between">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-400">Total Rencana</p>
+            <h2 id="statTotal" class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">0</h2>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-cream-200/80 text-stone-700 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <p id="statPeriodSubtitle" class="text-xs text-stone-500 mt-3 font-medium">
+          Periode minggu aktif
+        </p>
+      </div>
+
+      <!-- Selesai & Persentase -->
+      <div class="bg-white rounded-2xl p-5 border border-cream-300/90 shadow-2xs flex flex-col justify-between">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-400">Selesai</p>
+            <div class="flex items-baseline gap-2 mt-1">
+              <h2 id="statCompleted" class="text-2xl sm:text-3xl font-extrabold text-tealsoft-700">0</h2>
+              <span id="statCompletionPct" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-tealsoft-50 text-tealsoft-700 border border-tealsoft-200">
+                0%
+              </span>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-tealsoft-50 text-tealsoft-700 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round" stroke-linejoin="round"/>
+              <polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="mt-3 space-y-1">
+          <div class="w-full h-2 bg-cream-200 rounded-full overflow-hidden">
+            <div id="statProgressBar" class="h-full bg-tealsoft-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-[11px] text-stone-500 font-medium">Ketercapaian target mingguan</p>
+        </div>
+      </div>
+
+      <!-- Sedang Berjalan -->
+      <div class="bg-white rounded-2xl p-5 border border-cream-300/90 shadow-2xs flex flex-col justify-between">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-400">Sedang Berjalan</p>
+            <h2 id="statInProgress" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</h2>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+        </div>
+        <p class="text-xs text-stone-500 mt-3 font-medium">
+          Kegiatan dalam proses pelaksanaan
+        </p>
+      </div>
+
+      <!-- Belum Mulai -->
+      <div class="bg-white rounded-2xl p-5 border border-cream-300/90 shadow-2xs flex flex-col justify-between">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-400">Belum Mulai</p>
+            <h2 id="statNotStarted" class="text-2xl sm:text-3xl font-extrabold text-terracotta-600 mt-1">0</h2>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+          </div>
+        </div>
+        <p class="text-xs text-stone-500 mt-3 font-medium">
+          Menunggu jadwal atau persiapan
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. TOOLBAR FILTER & MODE TAMPILAN -->
+    <section class="bg-white rounded-2xl p-4 sm:p-5 border border-cream-300/90 shadow-2xs space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Switcher 2 Mode Tampilan -->
+        <div class="inline-flex p-1 rounded-xl bg-cream-100 border border-cream-300 self-start">
+          <button
+            id="tabViewPosition"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-tealsoft-800 shadow-2xs transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>Per Posisi / Staff</span>
+          </button>
+
+          <button
+            id="tabViewSchedule"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-stone-600 hover:text-stone-900 transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="8" y1="4" x2="8" y2="22"/>
+              <line x1="16" y1="4" x2="16" y2="22"/>
+            </svg>
+            <span>Jadwal Harian (Senin – Sabtu)</span>
+          </button>
+        </div>
+
+        <!-- Filter Posisi, Status, dan Pencarian -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1 lg:max-w-2xl">
+          <!-- Filter Posisi (6 Posisi Resmi) -->
+          <select
+            id="filterPosition"
+            aria-label="Filter Berdasarkan Posisi"
+            class="w-full px-3 py-2 rounded-xl border border-cream-300 bg-cream-50/60 text-xs sm:text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600 cursor-pointer"
+          >
+            <option value="ALL">Semua Posisi (6 Divisi)</option>
+            <option value="Koordinator Lapangan">1. Koordinator Lapangan</option>
+            <option value="Media">2. Media</option>
+            <option value="Researcher">3. Researcher</option>
+            <option value="Case Manager">4. Case Manager</option>
+            <option value="Receptionist">5. Receptionist</option>
+            <option value="Receptionist and Rootstravel Arranger">6. Receptionist and Rootstravel Arranger</option>
+          </select>
+
+          <!-- Filter Status -->
+          <select
+            id="filterStatus"
+            aria-label="Filter Berdasarkan Status"
+            class="w-full px-3 py-2 rounded-xl border border-cream-300 bg-cream-50/60 text-xs sm:text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600 cursor-pointer"
+          >
+            <option value="ALL">Semua Status</option>
+            <option value="Belum Mulai">Belum Mulai</option>
+            <option value="Berjalan">Sedang Berjalan</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+
+          <!-- Pencarian Cepat -->
+          <div class="relative">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              id="filterSearch"
+              type="text"
+              placeholder="Cari kegiatan / nama..."
+              class="w-full pl-9 pr-3 py-2 rounded-xl border border-cream-300 bg-cream-50/60 text-xs sm:text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Bar Info Filter Aktif -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-cream-200/80 text-xs text-stone-500">
+        <span id="filterSummaryLabel">Menampilkan seluruh posisi staff Yayasan Ibu Indonesia</span>
+        <button
+          id="btnResetFilter"
+          type="button"
+          class="hidden text-terracotta-600 hover:underline font-bold cursor-pointer"
+        >
+          Reset Filter
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. AREA KONTEN UTAMA -->
+    <section class="space-y-5">
+      <!-- Loading State -->
+      <div id="loadingBox" class="bg-white rounded-2xl p-10 border border-cream-300 text-center space-y-3">
+        <div class="w-10 h-10 border-4 border-tealsoft-200 border-t-tealsoft-700 rounded-full animate-spin mx-auto"></div>
+        <p class="text-sm font-semibold text-stone-600">Memuat data Weekly Plan Yayasan Ibu Indonesia...</p>
+      </div>
+
+      <!-- Banner Panduan Saat Data Kosong -->
+      <div id="emptyBannerBox" class="hidden bg-white rounded-2xl p-6 sm:p-8 border border-cream-300 text-center max-w-2xl mx-auto shadow-2xs space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-tealsoft-50 text-tealsoft-700 flex items-center justify-center mx-auto">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-extrabold text-stone-900">Belum Ada Rencana Kerja pada Minggu Ini</h3>
+        <p class="text-xs sm:text-sm text-stone-500 leading-relaxed">
+          Klik tombol <strong>"+ Tambah Weekly Plan"</strong> untuk menginput rencana kegiatan baru, atau muat contoh data simulasi untuk ke-6 posisi staff Yayasan Ibu Indonesia.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="btnEmptyAdd"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer"
+          >
+            <span>+ Tambah Weekly Plan</span>
+          </button>
+          <button
+            id="btnEmptySeed"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-tealsoft-50 hover:bg-tealsoft-100 text-tealsoft-800 border border-tealsoft-200 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            <span>Isi Contoh Data 6 Posisi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MODE 1: PER POSISI / STAFF (6 BAGIAN TERSTRUKTUR) -->
+      <div id="positionViewContainer" class="hidden space-y-5">
+        <!-- 6 Bagian Posisi dirender otomatis oleh JavaScript -->
+      </div>
+
+      <!-- MODE 2: JADWAL HARIAN (SENIN - SABTU) -->
+      <div id="scheduleViewContainer" class="hidden space-y-4">
+        <!-- Strip Agenda Fleksibel / Sepanjang Minggu (Jika ada) -->
+        <div id="flexibleTasksBanner" class="hidden bg-white rounded-2xl p-4 border border-cream-300 shadow-2xs space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500"></span>
+              <h3 class="text-xs sm:text-sm font-extrabold text-stone-800 uppercase tracking-wide">
+                Agenda Fleksibel / Sepanjang Minggu
+              </h3>
+            </div>
+            <span id="flexibleCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-terracotta-50 text-terracotta-700 border border-terracotta-200">
+              0
+            </span>
+          </div>
+          <div id="flexibleTasksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Papan 6 Kolom Hari: Senin - Sabtu -->
+        <div id="scheduleColumnsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+          <!-- 6 Kolom dirender oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-cream-50 border-t border-cream-300/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <p>
+        <strong class="text-stone-800">Yayasan Ibu Indonesia</strong> — Portal Koordinasi Weekly Plan Staff
+      </p>
+      <p class="text-stone-400">
+        Koordinator Lapangan · Media · Researcher · Case Manager · Receptionist · Receptionist & Rootstravel Arranger
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: FORM TAMBAH / EDIT WEEKLY PLAN ==================== -->
+  <div id="planModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-cream-300 overflow-hidden my-auto">
+      <!-- Header Modal -->
+      <div class="px-6 py-4 bg-gradient-to-r from-tealsoft-800 to-tealsoft-700 text-white flex items-center justify-between">
+        <div>
+          <h3 id="planModalTitle" class="font-extrabold text-base sm:text-lg">
+            Tambah Weekly Plan Baru
+          </h3>
+          <p class="text-xs text-tealsoft-100 mt-0.5">
+            Isi rencana kerja mingguan untuk koordinasi tim Yayasan Ibu Indonesia
+          </p>
+        </div>
+        <button id="btnClosePlanModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="planForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto custom-scrollbar">
+        <input type="hidden" id="planId" value="" />
+
+        <!-- Baris 1: Nama Staff & Posisi (6 Posisi Resmi) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="inputStaffName" class="block text-xs font-bold text-stone-700 mb-1.5">
+              Nama Staff <span class="text-terracotta-600">*</span>
+            </label>
+            <input
+              id="inputStaffName"
+              type="text"
+              required
+              placeholder="Contoh: Ibu Rina / Mbak Sari"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600"
+            />
+          </div>
+
+          <div>
+            <label for="inputPosition" class="block text-xs font-bold text-stone-700 mb-1.5">
+              Posisi / Jabatan <span class="text-terracotta-600">*</span>
+            </label>
+            <select
+              id="inputPosition"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-cream-50/50 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600 cursor-pointer"
+            >
+              <option value="Koordinator Lapangan">Koordinator Lapangan</option>
+              <option value="Media">Media</option>
+              <option value="Researcher">Researcher</option>
+              <option value="Case Manager">Case Manager</option>
+              <option value="Receptionist">Receptionist</option>
+              <option value="Receptionist and Rootstravel Arranger">Receptionist and Rootstravel Arranger</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Baris 2: Periode Minggu -->
+        <div>
+          <label for="inputWeekDate" class="block text-xs font-bold text-stone-700 mb-1.5">
+            Periode Minggu <span class="text-terracotta-600">*</span>
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+            <input
+              id="inputWeekDate"
+              type="date"
+              required
+              class="w-full px-3.5 py-2 rounded-xl border border-cream-300 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600"
+            />
+            <div id="modalWeekRangeLabel" class="px-3 py-2 rounded-xl bg-tealsoft-50 border border-tealsoft-200 text-xs font-bold text-tealsoft-800">
+              Senin – Sabtu
+            </div>
+          </div>
+        </div>
+
+        <!-- Baris 3: Hari Pelaksanaan (Senin - Sabtu atau Fleksibel/Sepanjang Minggu) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold text-stone-700">
+              Hari Pelaksanaan <span class="text-terracotta-600">*</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-terracotta-600 cursor-pointer select-none">
+              <input id="inputFlexibleWeek" type="checkbox" class="rounded border-cream-300 text-terracotta-600 focus:ring-terracotta-500" />
+              <span>Fleksibel / Sepanjang Minggu</span>
+            </label>
+          </div>
+
+          <div id="daysPickerWrapper" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            <label class="cursor-pointer">
+              <input type="checkbox" name="planDay" value="Senin" class="peer sr-only" />
+              <div class="py-2 px-2 rounded-xl border border-cream-300 bg-cream-50/50 text-center text-xs font-bold text-stone-600 peer-checked:bg-tealsoft-700 peer-checked:text-white peer-checked:border-tealsoft-700 transition select-none">
+                Senin
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" name="planDay" value="Selasa" class="peer sr-only" />
+              <div class="py-2 px-2 rounded-xl border border-cream-300 bg-cream-50/50 text-center text-xs font-bold text-stone-600 peer-checked:bg-tealsoft-700 peer-checked:text-white peer-checked:border-tealsoft-700 transition select-none">
+                Selasa
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" name="planDay" value="Rabu" class="peer sr-only" />
+              <div class="py-2 px-2 rounded-xl border border-cream-300 bg-cream-50/50 text-center text-xs font-bold text-stone-600 peer-checked:bg-tealsoft-700 peer-checked:text-white peer-checked:border-tealsoft-700 transition select-none">
+                Rabu
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" name="planDay" value="Kamis" class="peer sr-only" />
+              <div class="py-2 px-2 rounded-xl border border-cream-300 bg-cream-50/50 text-center text-xs font-bold text-stone-600 peer-checked:bg-tealsoft-700 peer-checked:text-white peer-checked:border-tealsoft-700 transition select-none">
+                Kamis
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" name="planDay" value="Jumat" class="peer sr-only" />
+              <div class="py-2 px-2 rounded-xl border border-cream-300 bg-cream-50/50 text-center text-xs font-bold text-stone-600 peer-checked:bg-tealsoft-700 peer-checked:text-white peer-checked:border-tealsoft-700 transition select-none">
+                Jumat
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="checkbox" name="planDay" value="Sabtu" class="peer sr-only" />
+              <div class="py-2 px-2 rounded-xl border border-cream-300 bg-cream-50/50 text-center text-xs font-bold text-stone-600 peer-checked:bg-tealsoft-700 peer-checked:text-white peer-checked:border-tealsoft-700 transition select-none">
+                Sabtu
+              </div>
+            </label>
+          </div>
+          <p id="daysValidationError" class="hidden text-xs text-rose-600 font-semibold mt-1">
+            Pilih minimal 1 hari atau centang "Fleksibel / Sepanjang Minggu".
+          </p>
+        </div>
+
+        <!-- Baris 4: Judul Rencana Kegiatan -->
+        <div>
+          <label for="inputTitle" class="block text-xs font-bold text-stone-700 mb-1.5">
+            Judul Rencana Kegiatan <span class="text-terracotta-600">*</span>
+          </label>
+          <input
+            id="inputTitle"
+            type="text"
+            required
+            placeholder="Contoh: Kunjungan lapangan pendampingan keluarga & pendataan wilayah"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600"
+          />
+        </div>
+
+        <!-- Baris 5: Detail Target / Keterangan -->
+        <div>
+          <label for="inputDetails" class="block text-xs font-bold text-stone-700 mb-1.5">
+            Detail Target / Keterangan <span class="text-terracotta-600">*</span>
+          </label>
+          <textarea
+            id="inputDetails"
+            rows="3"
+            required
+            placeholder="Tuliskan target capaian, lokasi, pihak terkait, atau keterangan tambahan..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600"
+          ></textarea>
+        </div>
+
+        <!-- Baris 6: Prioritas & Status -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="inputPriority" class="block text-xs font-bold text-stone-700 mb-1.5">
+              Prioritas
+            </label>
+            <select
+              id="inputPriority"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600 cursor-pointer"
+            >
+              <option value="Tinggi">Tinggi</option>
+              <option value="Sedang" selected>Sedang</option>
+              <option value="Rendah">Rendah</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="inputStatus" class="block text-xs font-bold text-stone-700 mb-1.5">
+              Status
+            </label>
+            <select
+              id="inputStatus"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600 cursor-pointer"
+            >
+              <option value="Belum Mulai" selected>Belum Mulai</option>
+              <option value="Berjalan">Berjalan</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Tombol Simpan / Batal -->
+        <div class="pt-3 border-t border-cream-200 flex items-center justify-end gap-2.5">
+          <button
+            id="btnCancelPlanModal"
+            type="button"
+            class="px-4 py-2.5 rounded-xl border border-cream-300 text-stone-600 hover:bg-cream-100 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            id="btnSubmitPlan"
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            Simpan Rencana Kerja
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: PROFIL & AUTENTIKASI STAFF ==================== -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-cream-300 overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-gradient-to-r from-tealsoft-800 to-tealsoft-700 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg">Profil & Akun Staff</h3>
+          <p class="text-xs text-tealsoft-100 mt-0.5">Pengaturan identitas otomatis untuk Weekly Plan</p>
+        </div>
+        <button id="btnCloseProfileModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Info Sesi Firebase Auth -->
+        <div class="p-3.5 rounded-xl bg-cream-100 border border-cream-300 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Status Sesi Masuk</span>
+            <span id="authStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-tealsoft-50 text-tealsoft-700 border border-tealsoft-200">
+              Masuk sebagai Tamu / Staff
+            </span>
+          </div>
+          <div class="text-xs text-stone-600 break-all">
+            <span class="font-bold text-stone-700">ID Sesi:</span>
+            <span id="profileUidText" class="font-mono text-[11px] text-stone-500">Memuat...</span>
+          </div>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <button
+              id="btnGoogleSignIn"
+              type="button"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white hover:bg-cream-50 border border-cream-300 text-xs font-bold text-stone-700 shadow-2xs transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+              </svg>
+              <span>Masuk dengan Google</span>
+            </button>
+
+            <button
+              id="btnGuestReset"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cream-200 hover:bg-cream-300 text-xs font-bold text-stone-700 transition cursor-pointer"
+            >
+              <span>Sesi Tamu Baru</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Form Pengaturan Profil Cepat -->
+        <form id="profileForm" class="space-y-4">
+          <div>
+            <label for="profileNameInput" class="block text-xs font-bold text-stone-700 mb-1.5">
+              Nama Lengkap Staff <span class="text-terracotta-600">*</span>
+            </label>
+            <input
+              id="profileNameInput"
+              type="text"
+              required
+              placeholder="Contoh: Ibu Kartika Sari"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600"
+            />
+          </div>
+
+          <div>
+            <label for="profilePositionInput" class="block text-xs font-bold text-stone-700 mb-1.5">
+              Posisi / Jabatan Resmi <span class="text-terracotta-600">*</span>
+            </label>
+            <select
+              id="profilePositionInput"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-tealsoft-500/30 focus:border-tealsoft-600 cursor-pointer"
+            >
+              <option value="Koordinator Lapangan">1. Koordinator Lapangan</option>
+              <option value="Media">2. Media</option>
+              <option value="Researcher">3. Researcher</option>
+              <option value="Case Manager">4. Case Manager</option>
+              <option value="Receptionist">5. Receptionist</option>
+              <option value="Receptionist and Rootstravel Arranger">6. Receptionist and Rootstravel Arranger</option>
+            </select>
+          </div>
+
+          <div class="pt-2 flex items-center justify-end gap-2.5">
+            <button
+              id="btnCancelProfileModal"
+              type="button"
+              class="px-4 py-2.5 rounded-xl border border-cream-300 text-stone-600 hover:bg-cream-100 text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              Tutup
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-xl bg-tealsoft-700 hover:bg-tealsoft-800 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+            >
+              Simpan Profil
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: KONFIRMASI HAPUS ==================== -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-cream-300 space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="font-extrabold text-base text-stone-900">Hapus Rencana Kegiatan?</h3>
+        <p id="deleteConfirmMessage" class="text-xs text-stone-500 mt-1 leading-relaxed">
+          Rencana yang sudah dihapus tidak dapat dikembalikan.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button
+          id="btnCancelDelete"
+          type="button"
+          class="px-4 py-2 rounded-xl border border-cream-300 text-stone-600 hover:bg-cream-100 text-xs font-bold transition cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          id="btnConfirmDelete"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-2xs transition cursor-pointer"
+        >
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: PRATINJAU REKAP WHATSAPP ==================== -->
+  <div id="whatsappModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-cream-300 overflow-hidden">
+      <div class="px-6 py-4 bg-tealsoft-800 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base">Rekap WhatsApp Yayasan Ibu Indonesia</h3>
+          <p class="text-xs text-tealsoft-100 mt-0.5">Teks telah disalin otomatis ke papan klip Anda</p>
+        </div>
+        <button id="btnCloseWhatsappTop" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <textarea
+          id="whatsappRecapTextarea"
+          rows="12"
+          readonly
+          class="w-full p-3.5 rounded-xl bg-cream-50 border border-cream-300 font-mono text-xs text-stone-800 leading-relaxed focus:outline-none"
+        ></textarea>
+        <div class="flex items-center justify-end gap-2.5">
+          <button
+            id="btnCloseWhatsappBottom"
+            type="button"
+            class="px-4 py-2 rounded-xl border border-cream-300 text-stone-600 hover:bg-cream-100 text-xs font-bold transition cursor-pointer"
+          >
+            Tutup
+          </button>
+          <button
+            id="btnCopyWhatsappAgain"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-tealsoft-700 hover:bg-tealsoft-800 text-white text-xs font-bold shadow-2xs transition cursor-pointer"
+          >
+            Salin Ulang Teks
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== FIREBASE & LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      collection,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ---------------------------------------------------------
+    // 1. INISIALISASI FIREBASE
+    // ---------------------------------------------------------
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'yayasan-ibu-indonesia';
+    const rawFirebaseConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
+    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let isFirebaseReady = false;
+
+    if (rawFirebaseConfig) {
+      try {
+        const parsedConfig = typeof rawFirebaseConfig === 'string'
+          ? JSON.parse(rawFirebaseConfig)
+          : rawFirebaseConfig;
+        app = initializeApp(parsedConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        isFirebaseReady = true;
+      } catch (err) {
+        console.error("Kesalahan inisialisasi Firebase:", err);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 2. DAFTAR 6 POSISI RESMI YAYASAN IBU INDONESIA & KONFIGURASI WARNA
+    // ---------------------------------------------------------
+    const OFFICIAL_POSITIONS = [
+      {
+        id: 'Koordinator Lapangan',
+        number: '01',
+        label: 'Koordinator Lapangan',
+        shortDesc: 'Koordinasi program wilayah, pendampingan komunitas & supervisi lapangan',
+        badgeClass: 'bg-tealsoft-50 text-tealsoft-800 border-tealsoft-200',
+        accentBar: 'bg-tealsoft-700',
+        avatarBg: 'bg-tealsoft-700 text-white'
+      },
+      {
+        id: 'Media',
+        number: '02',
+        label: 'Media',
+        shortDesc: 'Dokumentasi kegiatan, publikasi digital & kampanye komunikasi yayasan',
+        badgeClass: 'bg-terracotta-50 text-terracotta-700 border-terracotta-200',
+        accentBar: 'bg-terracotta-500',
+        avatarBg: 'bg-terracotta-500 text-white'
+      },
+      {
+        id: 'Researcher',
+        number: '03',
+        label: 'Researcher',
+        shortDesc: 'Riset sosial, pendataan dampak program & penyusunan kajian kebijakan',
+        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+        accentBar: 'bg-amber-600',
+        avatarBg: 'bg-amber-600 text-white'
+      },
+      {
+        id: 'Case Manager',
+        number: '04',
+        label: 'Case Manager',
+        shortDesc: 'Manajemen kasus dampingan, asesmen kebutuhan & rujukan layanan',
+        badgeClass: 'bg-rose-50 text-rose-800 border-rose-200',
+        accentBar: 'bg-rose-600',
+        avatarBg: 'bg-rose-600 text-white'
+      },
+      {
+        id: 'Receptionist',
+        number: '05',
+        label: 'Receptionist',
+        shortDesc: 'Pelayanan tamu kantor, administrasi surat-menyurat & informasi harian',
+        badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        accentBar: 'bg-emerald-700',
+        avatarBg: 'bg-emerald-700 text-white'
+      },
+      {
+        id: 'Receptionist and Rootstravel Arranger',
+        number: '06',
+        label: 'Receptionist and Rootstravel Arranger',
+        shortDesc: 'Resepsionis, pengaturan jadwal perjalanan akar rumput & logistik kunjungan',
+        badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        accentBar: 'bg-indigo-600',
+        avatarBg: 'bg-indigo-600 text-white'
+      }
+    ];
+
+    const DAYS_OF_WEEK = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const FLEXIBLE_LABEL = 'Fleksibel / Sepanjang Minggu';
+    const STATUS_CYCLE = ['Belum Mulai', 'Berjalan', 'Selesai'];
+
+    const MONTH_SHORT_ID = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+      'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+    ];
+
+    function getPositionMeta(positionName) {
+      return (
+        OFFICIAL_POSITIONS.find((p) => p.id === positionName) || {
+          id: positionName || 'Koordinator Lapangan',
+          number: '•',
+          label: positionName || 'Koordinator Lapangan',
+          shortDesc: 'Tim Yayasan Ibu Indonesia',
+          badgeClass: 'bg-stone-100 text-stone-700 border-stone-200',
+          accentBar: 'bg-stone-600',
+          avatarBg: 'bg-stone-700 text-white'
+        }
+      );
+    }
+
+    // ---------------------------------------------------------
+    // 3. HELPER TANGGAL MINGGUAN (BAHASA INDONESIA)
+    // ---------------------------------------------------------
+    function getMondayOfDate(inputDate) {
+      const d = new Date(inputDate);
+      d.setHours(12, 0, 0, 0);
+      const day = d.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function toISODateString(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatWeekRangeID(mondayISO) {
+      if (!mondayISO) return '-';
+      const [y, m, d] = mondayISO.split('-').map(Number);
+      const mon = new Date(y, m - 1, d, 12, 0, 0);
+      const sat = new Date(mon);
+      sat.setDate(mon.getDate() + 5);
+
+      const monD = mon.getDate();
+      const monM = MONTH_SHORT_ID[mon.getMonth()];
+      const satD = sat.getDate();
+      const satM = MONTH_SHORT_ID[sat.getMonth()];
+      const satY = sat.getFullYear();
+
+      if (mon.getMonth() === sat.getMonth()) {
+        return `${monD} – ${satD} ${satM} ${satY}`;
+      }
+      return `${monD} ${monM} – ${satD} ${satM} ${satY}`;
+    }
+
+    function getCurrentWeekKey() {
+      return toISODateString(getMondayOfDate(new Date()));
+    }
+
+    function shiftWeekKey(mondayISO, deltaWeeks) {
+      const [y, m, d] = mondayISO.split('-').map(Number);
+      const base = new Date(y, m - 1, d, 12, 0, 0);
+      base.setDate(base.getDate() + deltaWeeks * 7);
+      return toISODateString(base);
+    }
+
+    function getInitials(name) {
+      if (!name) return 'ST';
+      const words = name.trim().split(/\s+/);
+      if (words.length === 1) return words[0].substring(0, 2).toUpperCase();
+      return (words[0][0] + words[1][0]).toUpperCase();
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ---------------------------------------------------------
+    // 4. STATE APLIKASI
+    // ---------------------------------------------------------
+    const currentWeekKey = getCurrentWeekKey();
+
+    const state = {
+      user: null,
+      profile: {
+        name: 'Staff Yayasan',
+        position: 'Koordinator Lapangan',
+        isConfigured: false
+      },
+      plans: [],
+      isLoading: true,
+      unsubscribePlans: null,
+      viewMode: 'position', // 'position' | 'schedule'
+      filters: {
+        week: currentWeekKey,
+        position: 'ALL',
+        status: 'ALL',
+        search: ''
+      },
+      pendingDeleteId: null
+    };
+
+    // ---------------------------------------------------------
+    // 5. TOAST NOTIFICATION & CLIPBOARD HELPER
+    // ---------------------------------------------------------
+    function showToast(message, type = 'success', actionText = null, onAction = null) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold transition-all transform translate-y-2 opacity-0';
+
+      if (type === 'success') {
+        toast.classList.add('bg-tealsoft-900', 'text-white', 'border-tealsoft-700');
+      } else if (type === 'warning') {
+        toast.classList.add('bg-terracotta-700', 'text-white', 'border-terracotta-500');
+      } else {
+        toast.classList.add('bg-rose-900', 'text-white', 'border-rose-700');
+      }
+
+      const span = document.createElement('span');
+      span.textContent = message;
+      toast.appendChild(span);
+
+      if (actionText && typeof onAction === 'function') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = actionText;
+        btn.className = 'px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold shrink-0 transition cursor-pointer';
+        btn.addEventListener('click', () => {
+          onAction();
+          toast.remove();
+        });
+        toast.appendChild(btn);
+      }
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 250);
+      }, 3800);
+    }
+
+    function copyToClipboardSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        console.error('Gagal menyalin teks:', err);
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    // ---------------------------------------------------------
+    // 6. BADGE & STYLING HELPERS
+    // ---------------------------------------------------------
+    function getPriorityBadgeHTML(priority) {
+      if (priority === 'Tinggi') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>Prioritas Tinggi
+        </span>`;
+      }
+      if (priority === 'Rendah') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-stone-100 text-stone-600 border border-stone-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-stone-400"></span>Prioritas Rendah
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Prioritas Sedang
+      </span>`;
+    }
+
+    function getStatusStyle(status) {
+      if (status === 'Selesai') {
+        return {
+          pillClass: 'bg-tealsoft-100 text-tealsoft-800 border-tealsoft-300 hover:bg-tealsoft-200/80',
+          dotClass: 'bg-tealsoft-600',
+          checkClass: 'bg-tealsoft-600 border-tealsoft-600 text-white'
+        };
+      }
+      if (status === 'Berjalan') {
+        return {
+          pillClass: 'bg-amber-100 text-amber-900 border-amber-300 hover:bg-amber-200/80',
+          dotClass: 'bg-amber-500',
+          checkClass: 'bg-amber-100 border-amber-500 text-amber-800'
+        };
+      }
+      return {
+        pillClass: 'bg-terracotta-50 text-terracotta-700 border-terracotta-200 hover:bg-terracotta-100',
+        dotClass: 'bg-terracotta-500',
+        checkClass: 'bg-white border-stone-300 text-transparent hover:border-tealsoft-600'
+      };
+    }
+
+    // ---------------------------------------------------------
+    // 7. AUTENTIKASI & PROFIL STAFF (FIREBASE AUTH + FIRESTORE)
+    // ---------------------------------------------------------
+    async function initAuthentication() {
+      if (!isFirebaseReady) {
+        state.user = { uid: 'offline-staff-session', isAnonymous: true };
+        updateProfileDisplay();
+        state.isLoading = false;
+        renderAll();
+        return;
+      }
+
+      try {
+        if (initialAuthToken) {
+          await signInWithCustomToken(auth, initialAuthToken);
+        } else if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.error('Auth error, fallback ke anonymous:', err);
+        try {
+          await signInAnonymously(auth);
+        } catch (e) {
+          console.error('Gagal signInAnonymously:', e);
+        }
+      }
+    }
+
+    async function loadUserProfile(user) {
+      if (!user) return;
+
+      const defaultName = user.displayName || 'Staff Yayasan';
+      state.profile = {
+        name: defaultName,
+        position: 'Koordinator Lapangan',
+        isConfigured: Boolean(user.displayName)
+      };
+
+      if (isFirebaseReady && db) {
+        try {
+          const profRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'main');
+          const snap = await getDoc(profRef);
+          if (snap.exists()) {
+            const data = snap.data();
+            const validPos = OFFICIAL_POSITIONS.some((p) => p.id === data.position)
+              ? data.position
+              : 'Koordinator Lapangan';
+            state.profile = {
+              name: data.name || defaultName,
+              position: validPos,
+              isConfigured: true
+            };
+          }
+        } catch (err) {
+          console.error('Gagal memuat profil staff:', err);
+        }
+      }
+
+      updateProfileDisplay();
+    }
+
+    function updateProfileDisplay() {
+      const { name, position, isConfigured } = state.profile;
+      document.getElementById('headerAvatar').textContent = getInitials(name);
+      document.getElementById('headerStaffName').textContent = name;
+      document.getElementById('headerStaffPosition').textContent = position;
+
+      const banner = document.getElementById('profileBanner');
+      if (!isConfigured) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      if (state.user) {
+        document.getElementById('profileUidText').textContent = state.user.uid;
+        const badge = document.getElementById('authStatusBadge');
+        badge.textContent = state.user.isAnonymous
+          ? 'Masuk sebagai Tamu / Staff'
+          : state.user.email || 'Akun Google Terhubung';
+      }
+    }
+
+    async function saveUserProfile(name, position) {
+      if (!state.user) return;
+      state.profile = {
+        name: name.trim(),
+        position,
+        isConfigured: true
+      };
+      updateProfileDisplay();
+
+      if (isFirebaseReady && db) {
+        try {
+          const profRef = doc(db, 'artifacts', appId, 'users', state.user.uid, 'profile', 'main');
+          await setDoc(
+            profRef,
+            {
+              name: state.profile.name,
+              position: state.profile.position,
+              uid: state.user.uid,
+              updatedAt: serverTimestamp()
+            },
+            { merge: true }
+          );
+          showToast('Profil & posisi staff berhasil disimpan!');
+        } catch (err) {
+          console.error('Gagal menyimpan profil ke Firestore:', err);
+          showToast('Profil tersimpan untuk sesi ini.', 'warning');
+        }
+      } else {
+        showToast('Profil staff berhasil diperbarui!');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 8. REAL-TIME FIRESTORE LISTENER
+    // ---------------------------------------------------------
+    function subscribeWeeklyPlans() {
+      if (!isFirebaseReady || !db || !state.user) return;
+
+      if (state.unsubscribePlans) {
+        state.unsubscribePlans();
+      }
+
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'weekly_plans');
+
+      state.unsubscribePlans = onSnapshot(
+        colRef,
+        (snapshot) => {
+          const list = [];
+          snapshot.forEach((docSnap) => {
+            list.push({
+              id: docSnap.id,
+              ...docSnap.data()
+            });
+          });
+
+          // Sort di memori JavaScript berdasarkan waktu terbaru
+          list.sort((a, b) => {
+            const tA = a.createdAt?.seconds ? a.createdAt.seconds : a.clientTimestamp || 0;
+            const tB = b.createdAt?.seconds ? b.createdAt.seconds : b.clientTimestamp || 0;
+            return tB - tA;
+          });
+
+          state.plans = list;
+          state.isLoading = false;
+          renderAll();
+        },
+        (error) => {
+          console.error('Firestore onSnapshot error:', error);
+          state.isLoading = false;
+          document.getElementById('syncText').textContent = 'Gangguan Koneksi';
+          showToast('Terjadi gangguan koneksi database.', 'error');
+          renderAll();
+        }
+      );
+    }
+
+    // ---------------------------------------------------------
+    // 9. CRUD OPERATIONS (TAMBAH, EDIT, CYCLE STATUS, HAPUS, SEED)
+    // ---------------------------------------------------------
+    async function saveWeeklyPlan(planPayload, existingId = null) {
+      if (!state.user) return;
+
+      const record = {
+        ...planPayload,
+        updatedByUid: state.user.uid,
+        updatedAt: isFirebaseReady ? serverTimestamp() : Date.now()
+      };
+
+      // Simpan nama & posisi terakhir yang diinput sebagai profil aktif jika belum dikonfigurasi
+      if (!state.profile.isConfigured && planPayload.staffName) {
+        saveUserProfile(planPayload.staffName, planPayload.position);
+      }
+
+      if (!isFirebaseReady || !db) {
+        if (existingId) {
+          const idx = state.plans.findIndex((p) => p.id === existingId);
+          if (idx !== -1) state.plans[idx] = { ...state.plans[idx], ...record };
+          showToast('Rencana kegiatan diperbarui!');
+        } else {
+          state.plans.unshift({
+            id: 'local-' + Date.now(),
+            ...record,
+            clientTimestamp: Math.floor(Date.now() / 1000)
+          });
+          showToast('Weekly plan baru ditambahkan!');
+        }
+        state.filters.week = planPayload.weekStart;
+        renderAll();
+        return;
+      }
+
+      try {
+        if (existingId) {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'weekly_plans', existingId);
+          await updateDoc(docRef, record);
+          showToast('Rencana kegiatan berhasil diperbarui!');
+        } else {
+          const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'weekly_plans');
+          await addDoc(colRef, {
+            ...record,
+            createdByUid: state.user.uid,
+            createdAt: serverTimestamp(),
+            clientTimestamp: Math.floor(Date.now() / 1000)
+          });
+          showToast('Weekly plan baru berhasil ditambahkan!');
+        }
+        state.filters.week = planPayload.weekStart;
+        renderAll();
+      } catch (err) {
+        console.error('Gagal menyimpan weekly plan:', err);
+        showToast('Gagal menyimpan data ke server.', 'error');
+      }
+    }
+
+    async function setPlanStatus(planId, newStatus) {
+      if (!state.user) return;
+
+      if (!isFirebaseReady || !db) {
+        const item = state.plans.find((p) => p.id === planId);
+        if (item) item.status = newStatus;
+        renderAll();
+        showToast(`Status diperbarui: ${newStatus}`);
+        return;
+      }
+
+      try {
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'weekly_plans', planId);
+        await updateDoc(docRef, {
+          status: newStatus,
+          updatedAt: serverTimestamp()
+        });
+        showToast(`Status diperbarui: ${newStatus}`);
+      } catch (err) {
+        console.error('Gagal mengubah status:', err);
+        showToast('Gagal memperbarui status.', 'error');
+      }
+    }
+
+    async function cyclePlanStatus(planId) {
+      const plan = state.plans.find((p) => p.id === planId);
+      if (!plan) return;
+      const currentIdx = STATUS_CYCLE.indexOf(plan.status);
+      const nextStatus = STATUS_CYCLE[(currentIdx + 1) % STATUS_CYCLE.length];
+      await setPlanStatus(planId, nextStatus);
+    }
+
+    async function deletePlanById(planId) {
+      if (!state.user || !planId) return;
+
+      if (!isFirebaseReady || !db) {
+        state.plans = state.plans.filter((p) => p.id !== planId);
+        renderAll();
+        showToast('Rencana kegiatan dihapus.');
+        return;
+      }
+
+      try {
+        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'weekly_plans', planId);
+        await deleteDoc(docRef);
+        showToast('Rencana kegiatan berhasil dihapus.');
+      } catch (err) {
+        console.error('Gagal menghapus rencana:', err);
+        showToast('Gagal menghapus data.', 'error');
+      }
+    }
+
+    async function seedSixPositionsSampleData() {
+      if (!state.user) return;
+      const targetWeek = state.filters.week === 'ALL' ? currentWeekKey : state.filters.week;
+
+      const sampleItems = [
+        {
+          weekStart: targetWeek,
+          staffName: 'Ibu Dewi Lestari',
+          position: 'Koordinator Lapangan',
+          isFlexible: false,
+          days: ['Senin', 'Rabu', 'Jumat'],
+          title: 'Supervisi Pendampingan Kelompok Ibu Binaan Wilayah Selatan',
+          details: 'Monitoring langsung 3 titik kegiatan pemberdayaan ekonomi keluarga serta koordinasi dengan kader lokal.',
+          priority: 'Tinggi',
+          status: 'Berjalan'
+        },
+        {
+          weekStart: targetWeek,
+          staffName: 'Mbak Nabila Putri',
+          position: 'Media',
+          isFlexible: false,
+          days: ['Selasa', 'Kamis'],
+          title: 'Dokumentasi Lapangan & Publikasi Kampanye "Ibu Berdaya"',
+          details: 'Pengambilan foto/video kisah inspiratif penerima manfaat dan penerbitan 3 konten edukasi di media sosial yayasan.',
+          priority: 'Sedang',
+          status: 'Selesai'
+        },
+        {
+          weekStart: targetWeek,
+          staffName: 'Mas Farhan Hakim',
+          position: 'Researcher',
+          isFlexible: true,
+          days: [],
+          title: 'Kompilasi Data Asesmen Dampak Program Triwulan Berjalan',
+          details: 'Pengolahan kuesioner dari 120 responden ibu binaan serta penyusunan ringkasan temuan lapangan untuk laporan program.',
+          priority: 'Tinggi',
+          status: 'Berjalan'
+        },
+        {
+          weekStart: targetWeek,
+          staffName: 'Ibu Ratna Sari',
+          position: 'Case Manager',
+          isFlexible: false,
+          days: ['Senin', 'Selasa', 'Kamis'],
+          title: 'Asesmen Lanjutan & Pendampingan Rujukan Kasus Prioritas',
+          details: 'Kunjungan rumah (home visit) 4 keluarga dampingan dan koordinasi layanan konseling serta bantuan sosial.',
+          priority: 'Tinggi',
+          status: 'Berjalan'
+        },
+        {
+          weekStart: targetWeek,
+          staffName: 'Mbak Tari Wulandari',
+          position: 'Receptionist',
+          isFlexible: false,
+          days: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'],
+          title: 'Pelayanan Tamu Kantor, Buku Tamu & Arsip Surat Masuk/Keluar',
+          details: 'Penerimaan tamu mitra/penerima manfaat, rekap panggilan masuk, dan distribusi dokumen administrasi harian.',
+          priority: 'Sedang',
+          status: 'Selesai'
+        },
+        {
+          weekStart: targetWeek,
+          staffName: 'Mbak Maya Anggraini',
+          position: 'Receptionist and Rootstravel Arranger',
+          isFlexible: false,
+          days: ['Rabu', 'Jumat', 'Sabtu'],
+          title: 'Pengaturan Jadwal & Akomodasi Perjalanan Akar Rumput Tim Lapangan',
+          details: 'Reservasi transportasi, penyusunan itinerary kunjungan desa binaan, dan koordinasi logistik tim ke lapangan.',
+          priority: 'Tinggi',
+          status: 'Belum Mulai'
+        }
+      ];
+
+      if (!isFirebaseReady || !db) {
+        sampleItems.forEach((item, i) => {
+          state.plans.unshift({
+            id: `sample-${Date.now()}-${i}`,
+            ...item,
+            clientTimestamp: Math.floor(Date.now() / 1000) - i
+          });
+        });
+        renderAll();
+        showToast('Contoh data untuk ke-6 posisi staff berhasil dimuat!');
+        return;
+      }
+
+      try {
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'weekly_plans');
+        for (let i = 0; i < sampleItems.length; i++) {
+          await addDoc(colRef, {
+            ...sampleItems[i],
+            createdByUid: state.user.uid,
+            createdAt: serverTimestamp(),
+            clientTimestamp: Math.floor(Date.now() / 1000) - i
+          });
+        }
+        showToast('Contoh data simulasi 6 posisi berhasil ditambahkan!');
+      } catch (err) {
+        console.error('Gagal menambahkan contoh data:', err);
+        showToast('Gagal menambahkan contoh data.', 'error');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 10. FILTERING & RENDERING
+    // ---------------------------------------------------------
+    function getFilteredPlans() {
+      const { week, position, status, search } = state.filters;
+      const q = search.trim().toLowerCase();
+
+      return state.plans.filter((plan) => {
+        if (week !== 'ALL' && plan.weekStart !== week) return false;
+        if (position !== 'ALL' && plan.position !== position) return false;
+        if (status !== 'ALL' && plan.status !== status) return false;
+
+        if (q) {
+          const hay = [plan.title, plan.details, plan.staffName, plan.position]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function populateWeekSelector() {
+      const select = document.getElementById('weekSelectorDropdown');
+      const prevKey = shiftWeekKey(currentWeekKey, -1);
+      const nextKey = shiftWeekKey(currentWeekKey, 1);
+
+      const weeksSet = new Set([prevKey, currentWeekKey, nextKey]);
+      if (state.filters.week && state.filters.week !== 'ALL') {
+        weeksSet.add(state.filters.week);
+      }
+      state.plans.forEach((p) => {
+        if (p.weekStart) weeksSet.add(p.weekStart);
+      });
+
+      const sorted = Array.from(weeksSet).sort((a, b) => b.localeCompare(a));
+
+      let html = '';
+      sorted.forEach((wk) => {
+        let tag = '';
+        if (wk === currentWeekKey) tag = 'Minggu Ini · ';
+        else if (wk === prevKey) tag = 'Minggu Lalu · ';
+        else if (wk === nextKey) tag = 'Minggu Depan · ';
+
+        const sel = state.filters.week === wk ? 'selected' : '';
+        html += `<option value="${wk}" ${sel}>${tag}${formatWeekRangeID(wk)}</option>`;
+      });
+
+      html += `<option value="ALL" ${state.filters.week === 'ALL' ? 'selected' : ''}>Semua Periode Minggu</option>`;
+      select.innerHTML = html;
+    }
+
+    function renderStatsCards(filteredPlans) {
+      const total = filteredPlans.length;
+      const completed = filteredPlans.filter((p) => p.status === 'Selesai').length;
+      const inProgress = filteredPlans.filter((p) => p.status === 'Berjalan').length;
+      const notStarted = filteredPlans.filter((p) => p.status === 'Belum Mulai').length;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statPeriodSubtitle').textContent =
+        state.filters.week === 'ALL'
+          ? 'Seluruh periode minggu'
+          : `Periode ${formatWeekRangeID(state.filters.week)}`;
+
+      document.getElementById('statCompleted').textContent = completed;
+      document.getElementById('statCompletionPct').textContent = `${pct}%`;
+      document.getElementById('statProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('statInProgress').textContent = inProgress;
+      document.getElementById('statNotStarted').textContent = notStarted;
+    }
+
+    function renderTaskCardHTML(plan) {
+      const st = getStatusStyle(plan.status);
+      const isDone = plan.status === 'Selesai';
+
+      const scheduleTag = plan.isFlexible
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-terracotta-50 text-terracotta-700 border border-terracotta-200">
+            Fleksibel / Sepanjang Minggu
+          </span>`
+        : Array.isArray(plan.days) && plan.days.length > 0
+        ? plan.days
+            .map(
+              (d) =>
+                `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-cream-200/90 text-stone-800">${escapeHTML(d)}</span>`
+            )
+            .join('')
+        : `<span class="text-[11px] text-stone-400">Belum dijadwalkan</span>`;
+
+      return `
+        <article class="rounded-xl border ${
+          isDone ? 'border-tealsoft-200 bg-tealsoft-50/20' : 'border-cream-300 bg-white'
+        } p-4 flex flex-col justify-between gap-3.5 hover:border-tealsoft-400 transition shadow-2xs">
+          <div class="space-y-2.5">
+            <!-- Baris Atas: Quick Checkbox + Nama Staff + Prioritas -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <button
+                  type="button"
+                  data-action="cycle-status"
+                  data-id="${escapeHTML(plan.id)}"
+                  title="Klik untuk ubah cepat status (Belum Mulai → Berjalan → Selesai)"
+                  class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition cursor-pointer ${st.checkClass}"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <span class="text-xs font-bold text-stone-700 truncate">
+                  ${escapeHTML(plan.staffName || 'Staff Yayasan')}
+                </span>
+              </div>
+              ${getPriorityBadgeHTML(plan.priority)}
+            </div>
+
+            <!-- Judul Rencana Kegiatan -->
+            <h4 class="font-extrabold text-sm sm:text-[15px] leading-snug ${
+              isDone ? 'line-through text-stone-500' : 'text-stone-900'
+            }">
+              ${escapeHTML(plan.title)}
+            </h4>
+
+            <!-- Detail Target / Keterangan -->
+            <p class="text-xs text-stone-600 bg-cream-50 border border-cream-200 rounded-lg p-2.5 leading-relaxed">
+              ${escapeHTML(plan.details)}
+            </p>
+          </div>
+
+          <!-- Bagian Bawah: Hari + Quick Status Badge + Edit/Hapus -->
+          <div class="pt-3 border-t border-cream-200/90 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-1">
+              ${scheduleTag}
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <!-- Klik Cepat Ubah Status Badge -->
+              <button
+                type="button"
+                data-action="cycle-status"
+                data-id="${escapeHTML(plan.id)}"
+                title="Klik untuk mengganti status tugas"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-bold transition cursor-pointer ${st.pillClass}"
+              >
+                <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span>
+                <span>${escapeHTML(plan.status)}</span>
+              </button>
+
+              <!-- Tombol Edit & Hapus -->
+              <div class="flex items-center gap-1">
+                <button
+                  type="button"
+                  data-action="edit-plan"
+                  data-id="${escapeHTML(plan.id)}"
+                  class="p-1.5 rounded-lg text-stone-500 hover:text-tealsoft-700 hover:bg-tealsoft-50 transition cursor-pointer"
+                  title="Edit Rencana"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-action="delete-plan"
+                  data-id="${escapeHTML(plan.id)}"
+                  class="p-1.5 rounded-lg text-stone-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                  title="Hapus Rencana"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPositionGroupedView(filteredPlans) {
+      const container = document.getElementById('positionViewContainer');
+      container.innerHTML = '';
+
+      // Tentukan daftar posisi yang ditampilkan (semua 6 posisi sesuai urutan resmi, atau 1 posisi jika sedang difilter)
+      const positionsToShow =
+        state.filters.position === 'ALL'
+          ? OFFICIAL_POSITIONS
+          : OFFICIAL_POSITIONS.filter((p) => p.id === state.filters.position);
+
+      positionsToShow.forEach((posMeta) => {
+        const posPlans = filteredPlans.filter((p) => p.position === posMeta.id);
+        const doneCount = posPlans.filter((p) => p.status === 'Selesai').length;
+
+        const section = document.createElement('section');
+        section.className = 'bg-white rounded-2xl border border-cream-300/90 shadow-2xs overflow-hidden';
+
+        section.innerHTML = `
+          <!-- Header Posisi -->
+          <div class="px-5 py-4 bg-cream-50/90 border-b border-cream-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl ${posMeta.avatarBg} font-extrabold text-xs flex items-center justify-center shadow-2xs shrink-0">
+                ${posMeta.number}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-extrabold text-sm sm:text-base text-stone-900">
+                    ${escapeHTML(posMeta.label)}
+                  </h3>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${posMeta.badgeClass}">
+                    ${posPlans.length} Rencana · ${doneCount} Selesai
+                  </span>
+                </div>
+                <p class="text-xs text-stone-500 mt-0.5">
+                  ${escapeHTML(posMeta.shortDesc)}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-action="add-for-position"
+              data-position="${escapeHTML(posMeta.id)}"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-tealsoft-50 text-tealsoft-800 border border-cream-300 hover:border-tealsoft-300 text-xs font-bold transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+              </svg>
+              <span>Tambah Rencana</span>
+            </button>
+          </div>
+
+          <!-- Isi Kartu Tugas Posisi -->
+          <div class="p-5">
+            ${
+              posPlans.length === 0
+                ? `<div class="py-6 px-4 rounded-xl border border-dashed border-cream-300 bg-cream-50/40 text-center">
+                    <p class="text-xs text-stone-500">
+                      Belum ada rencana kegiatan untuk posisi <strong>${escapeHTML(posMeta.label)}</strong> pada filter ini.
+                    </p>
+                  </div>`
+                : `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${posPlans.map((plan) => renderTaskCardHTML(plan)).join('')}
+                  </div>`
+            }
+          </div>
+        `;
+
+        container.appendChild(section);
+      });
+    }
+
+    function renderDailyScheduleView(filteredPlans) {
+      // 1. Agenda Fleksibel / Sepanjang Minggu
+      const flexPlans = filteredPlans.filter((p) => Boolean(p.isFlexible));
+      const flexBanner = document.getElementById('flexibleTasksBanner');
+      const flexGrid = document.getElementById('flexibleTasksGrid');
+
+      if (flexPlans.length > 0) {
+        flexBanner.classList.remove('hidden');
+        document.getElementById('flexibleCountBadge').textContent = `${flexPlans.length} Agenda`;
+        flexGrid.innerHTML = flexPlans
+          .map((p) => {
+            const posMeta = getPositionMeta(p.position);
+            const st = getStatusStyle(p.status);
+            return `
+              <div
+                data-action="edit-plan"
+                data-id="${escapeHTML(p.id)}"
+                class="p-3.5 rounded-xl border border-cream-300 hover:border-tealsoft-400 bg-cream-50/50 cursor-pointer transition space-y-2"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${posMeta.badgeClass} truncate">
+                    ${escapeHTML(posMeta.label)}
+                  </span>
+                  <button
+                    type="button"
+                    data-action="cycle-status"
+                    data-id="${escapeHTML(p.id)}"
+                    class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${st.pillClass}"
+                  >
+                    ${escapeHTML(p.status)}
+                  </button>
+                </div>
+                <p class="text-xs font-extrabold text-stone-900 leading-snug">${escapeHTML(p.title)}</p>
+                <p class="text-[11px] text-stone-500 font-semibold">${escapeHTML(p.staffName)}</p>
+              </div>
+            `;
+          })
+          .join('');
+      } else {
+        flexBanner.classList.add('hidden');
+      }
+
+      // 2. Kolom Senin - Sabtu
+      const grid = document.getElementById('scheduleColumnsGrid');
+      grid.innerHTML = '';
+
+      DAYS_OF_WEEK.forEach((dayName) => {
+        const dayPlans = filteredPlans.filter(
+          (p) => !p.isFlexible && Array.isArray(p.days) && p.days.includes(dayName)
+        );
+
+        const col = document.createElement('div');
+        col.className = 'bg-white rounded-2xl border border-cream-300/90 shadow-2xs flex flex-col overflow-hidden min-h-[280px]';
+
+        col.innerHTML = `
+          <div class="px-3.5 py-3 bg-gradient-to-r from-cream-100 to-tealsoft-50/60 border-b border-cream-200 flex items-center justify-between">
+            <span class="font-extrabold text-sm text-stone-900">${dayName}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-tealsoft-100 text-tealsoft-800">
+              ${dayPlans.length}
+            </span>
+          </div>
+          <div class="p-3 space-y-2.5 flex-1">
+            ${
+              dayPlans.length === 0
+                ? `<div class="h-full min-h-[180px] flex items-center justify-center text-center p-4">
+                    <p class="text-xs text-stone-400">Belum ada jadwal kegiatan</p>
+                  </div>`
+                : dayPlans
+                    .map((p) => {
+                      const posMeta = getPositionMeta(p.position);
+                      const st = getStatusStyle(p.status);
+                      return `
+                        <div
+                          data-action="edit-plan"
+                          data-id="${escapeHTML(p.id)}"
+                          class="p-3 rounded-xl border border-cream-300 hover:border-tealsoft-400 bg-white hover:bg-cream-50/60 cursor-pointer transition space-y-2 shadow-2xs"
+                        >
+                          <div class="flex items-center justify-between gap-1.5">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${posMeta.badgeClass} truncate max-w-[135px]">
+                              ${escapeHTML(posMeta.label)}
+                            </span>
+                            <button
+                              type="button"
+                              data-action="cycle-status"
+                              data-id="${escapeHTML(p.id)}"
+                              class="px-2 py-0.5 rounded-full border text-[10px] font-bold shrink-0 ${st.pillClass}"
+                            >
+                              ${escapeHTML(p.status)}
+                            </button>
+                          </div>
+                          <p class="text-xs font-extrabold text-stone-900 leading-snug">
+                            ${escapeHTML(p.title)}
+                          </p>
+                          <div class="flex items-center justify-between text-[11px] text-stone-500 pt-0.5">
+                            <span class="font-semibold truncate">${escapeHTML(p.staffName)}</span>
+                            <span class="font-bold ${
+                              p.priority === 'Tinggi'
+                                ? 'text-rose-600'
+                                : p.priority === 'Rendah'
+                                ? 'text-stone-400'
+                                : 'text-amber-700'
+                            }">
+                              ${escapeHTML(p.priority)}
+                            </span>
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join('')
+            }
+          </div>
+        `;
+
+        grid.appendChild(col);
+      });
+    }
+
+    function renderAll() {
+      populateWeekSelector();
+      const filteredPlans = getFilteredPlans();
+      renderStatsCards(filteredPlans);
+
+      // Update label filter & tombol reset
+      const posLabel =
+        state.filters.position === 'ALL'
+          ? 'seluruh 6 posisi staff'
+          : `posisi ${state.filters.position}`;
+      document.getElementById('filterSummaryLabel').textContent =
+        `Menampilkan ${filteredPlans.length} rencana kegiatan pada ${posLabel}`;
+
+      const hasFilter =
+        state.filters.position !== 'ALL' ||
+        state.filters.status !== 'ALL' ||
+        state.filters.search.trim() !== '';
+
+      const resetBtn = document.getElementById('btnResetFilter');
+      if (hasFilter) resetBtn.classList.remove('hidden');
+      else resetBtn.classList.add('hidden');
+
+      // Tombol seed di top bar jika database kosong
+      const seedTopBtn = document.getElementById('btnSeedSampleTop');
+      if (state.plans.length === 0 && !state.isLoading) {
+        seedTopBtn.classList.remove('hidden');
+      } else {
+        seedTopBtn.classList.add('hidden');
+      }
+
+      const loadingBox = document.getElementById('loadingBox');
+      const emptyBox = document.getElementById('emptyBannerBox');
+      const posView = document.getElementById('positionViewContainer');
+      const schedView = document.getElementById('scheduleViewContainer');
+
+      if (state.isLoading) {
+        loadingBox.classList.remove('hidden');
+        emptyBox.classList.add('hidden');
+        posView.classList.add('hidden');
+        schedView.classList.add('hidden');
+        return;
+      }
+
+      loadingBox.classList.add('hidden');
+
+      // Tampilkan banner sambutan jika minggu ini belum ada data sama sekali
+      if (filteredPlans.length === 0 && !hasFilter) {
+        emptyBox.classList.remove('hidden');
+      } else {
+        emptyBox.classList.add('hidden');
+      }
+
+      if (state.viewMode === 'position') {
+        posView.classList.remove('hidden');
+        schedView.classList.add('hidden');
+        renderPositionGroupedView(filteredPlans);
+      } else {
+        posView.classList.add('hidden');
+        schedView.classList.remove('hidden');
+        renderDailyScheduleView(filteredPlans);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 11. FORMAT REKAP WHATSAPP (DIKELOMPOKKAN KE-6 POSISI RESMI)
+    // ---------------------------------------------------------
+    function buildWhatsAppRecapText() {
+      const filtered = getFilteredPlans();
+      const periodText =
+        state.filters.week === 'ALL'
+          ? 'Semua Periode Minggu'
+          : formatWeekRangeID(state.filters.week);
+
+      const total = filtered.length;
+      const done = filtered.filter((p) => p.status === 'Selesai').length;
+      const running = filtered.filter((p) => p.status === 'Berjalan').length;
+      const notStarted = filtered.filter((p) => p.status === 'Belum Mulai').length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const lines = [];
+      lines.push(`*WEEKLY PLAN STAFF — YAYASAN IBU INDONESIA*`);
+      lines.push(`📅 Periode: *${periodText}*`);
+      lines.push(`📊 Progres: *${done}/${total} Selesai (${pct}%)* | Berjalan: ${running} | Belum Mulai: ${notStarted}`);
+      lines.push(`══════════════════════`);
+
+      const positionsToInclude =
+        state.filters.position === 'ALL'
+          ? OFFICIAL_POSITIONS
+          : OFFICIAL_POSITIONS.filter((p) => p.id === state.filters.position);
+
+      positionsToInclude.forEach((posMeta, index) => {
+        const items = filtered.filter((p) => p.position === posMeta.id);
+        lines.push(``);
+        lines.push(`*${index + 1}. ${posMeta.label.toUpperCase()}*`);
+
+        if (items.length === 0) {
+          lines.push(`   _- Belum ada rencana kegiatan minggu ini_`);
+        } else {
+          items.forEach((item, idx) => {
+            const statusEmoji =
+              item.status === 'Selesai'
+                ? '✅'
+                : item.status === 'Berjalan'
+                ? '🔄'
+                : '⏳';
+            const dayText = item.isFlexible
+              ? FLEXIBLE_LABEL
+              : Array.isArray(item.days) && item.days.length > 0
+              ? item.days.join(', ')
+              : '-';
+
+            lines.push(`   ${idx + 1}) ${statusEmoji} *${item.title}* [${item.status}]`);
+            lines.push(`      • PIC: ${item.staffName} | Hari: ${dayText}`);
+            lines.push(`      • Target: ${item.details}`);
+          });
+        }
+      });
+
+      lines.push(``);
+      lines.push(`_Direkap melalui Portal Weekly Plan Staff Yayasan Ibu Indonesia_`);
+      return lines.join('\n');
+    }
+
+    // ---------------------------------------------------------
+    // 12. MODAL HELPERS & EVENT LISTENERS
+    // ---------------------------------------------------------
+    function toggleFlexibleDaysUI(isFlexible) {
+      const wrapper = document.getElementById('daysPickerWrapper');
+      const checkboxes = document.querySelectorAll('input[name="planDay"]');
+      if (isFlexible) {
+        wrapper.classList.add('opacity-45', 'pointer-events-none');
+        checkboxes.forEach((cb) => (cb.checked = false));
+      } else {
+        wrapper.classList.remove('opacity-45', 'pointer-events-none');
+      }
+    }
+
+    function openPlanModal(planObj = null, presetPosition = null) {
+      const form = document.getElementById('planForm');
+      form.reset();
+      document.getElementById('daysValidationError').classList.add('hidden');
+      toggleFlexibleDaysUI(false);
+
+      if (planObj) {
+        document.getElementById('planModalTitle').textContent = 'Edit Weekly Plan';
+        document.getElementById('btnSubmitPlan').textContent = 'Simpan Perubahan';
+        document.getElementById('planId').value = planObj.id;
+        document.getElementById('inputStaffName').value = planObj.staffName || state.profile.name;
+        document.getElementById('inputPosition').value = planObj.position || state.profile.position;
+        document.getElementById('inputWeekDate').value = planObj.weekStart || currentWeekKey;
+        document.getElementById('inputTitle').value = planObj.title || '';
+        document.getElementById('inputDetails').value = planObj.details || '';
+        document.getElementById('inputPriority').value = planObj.priority || 'Sedang';
+        document.getElementById('inputStatus').value = planObj.status || 'Belum Mulai';
+
+        const isFlex = Boolean(planObj.isFlexible);
+        document.getElementById('inputFlexibleWeek').checked = isFlex;
+        toggleFlexibleDaysUI(isFlex);
+
+        if (!isFlex && Array.isArray(planObj.days)) {
+          document.querySelectorAll('input[name="planDay"]').forEach((cb) => {
+            cb.checked = planObj.days.includes(cb.value);
+          });
+        }
+      } else {
+        document.getElementById('planModalTitle').textContent = 'Tambah Weekly Plan Baru';
+        document.getElementById('btnSubmitPlan').textContent = 'Simpan Rencana Kerja';
+        document.getElementById('planId').value = '';
+        document.getElementById('inputStaffName').value =
+          state.profile.isConfigured ? state.profile.name : '';
+        document.getElementById('inputPosition').value =
+          presetPosition || state.profile.position || 'Koordinator Lapangan';
+        document.getElementById('inputWeekDate').value =
+          state.filters.week === 'ALL' ? currentWeekKey : state.filters.week;
+        document.getElementById('inputPriority').value = 'Sedang';
+        document.getElementById('inputStatus').value = 'Belum Mulai';
+      }
+
+      updateModalWeekPreview();
+      document.getElementById('planModal').classList.remove('hidden');
+    }
+
+    function closePlanModal() {
+      document.getElementById('planModal').classList.add('hidden');
+    }
+
+    function updateModalWeekPreview() {
+      const dateVal = document.getElementById('inputWeekDate').value;
+      if (!dateVal) return;
+      const monKey = toISODateString(getMondayOfDate(dateVal));
+      document.getElementById('modalWeekRangeLabel').textContent = `Senin – Sabtu: ${formatWeekRangeID(monKey)}`;
+    }
+
+    function openProfileModal() {
+      document.getElementById('profileNameInput').value =
+        state.profile.isConfigured ? state.profile.name : '';
+      document.getElementById('profilePositionInput').value = state.profile.position;
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function openDeleteModal(planId) {
+      const plan = state.plans.find((p) => p.id === planId);
+      if (!plan) return;
+      state.pendingDeleteId = planId;
+      document.getElementById('deleteConfirmMessage').textContent =
+        `Anda akan menghapus rencana "${plan.title}" (${plan.position}). Tindakan ini tidak dapat dibatalkan.`;
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      state.pendingDeleteId = null;
+      document.getElementById('deleteModal').classList.add('hidden');
+    }
+
+    function bindEvents() {
+      // Tombol Utama Header & Banner
+      document.getElementById('btnOpenAddModal').addEventListener('click', () => openPlanModal());
+      document.getElementById('btnOpenProfile').addEventListener('click', openProfileModal);
+      document.getElementById('btnBannerProfile').addEventListener('click', openProfileModal);
+
+      // Week Selector Controls
+      document.getElementById('weekSelectorDropdown').addEventListener('change', (e) => {
+        state.filters.week = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('btnPrevWeek').addEventListener('click', () => {
+        const base = state.filters.week === 'ALL' ? currentWeekKey : state.filters.week;
+        state.filters.week = shiftWeekKey(base, -1);
+        renderAll();
+      });
+
+      document.getElementById('btnNextWeek').addEventListener('click', () => {
+        const base = state.filters.week === 'ALL' ? currentWeekKey : state.filters.week;
+        state.filters.week = shiftWeekKey(base, 1);
+        renderAll();
+      });
+
+      document.getElementById('btnThisWeek').addEventListener('click', () => {
+        state.filters.week = currentWeekKey;
+        renderAll();
+      });
+
+      // Filter Posisi, Status, Pencarian
+      document.getElementById('filterPosition').addEventListener('change', (e) => {
+        state.filters.position = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('filterStatus').addEventListener('change', (e) => {
+        state.filters.status = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('filterSearch').addEventListener('input', (e) => {
+        state.filters.search = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('btnResetFilter').addEventListener('click', () => {
+        state.filters.position = 'ALL';
+        state.filters.status = 'ALL';
+        state.filters.search = '';
+        document.getElementById('filterPosition').value = 'ALL';
+        document.getElementById('filterStatus').value = 'ALL';
+        document.getElementById('filterSearch').value = '';
+        renderAll();
+      });
+
+      // Switcher 2 Mode Tampilan
+      const tabPos = document.getElementById('tabViewPosition');
+      const tabSched = document.getElementById('tabViewSchedule');
+
+      tabPos.addEventListener('click', () => {
+        state.viewMode = 'position';
+        tabPos.className =
+          'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-tealsoft-800 shadow-2xs transition cursor-pointer';
+        tabSched.className =
+          'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-stone-600 hover:text-stone-900 transition cursor-pointer';
+        renderAll();
+      });
+
+      tabSched.addEventListener('click', () => {
+        state.viewMode = 'schedule';
+        tabSched.className =
+          'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-tealsoft-800 shadow-2xs transition cursor-pointer';
+        tabPos.className =
+          'inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-stone-600 hover:text-stone-900 transition cursor-pointer';
+        renderAll();
+      });
+
+      // Plan Modal Events
+      document.getElementById('btnClosePlanModal').addEventListener('click', closePlanModal);
+      document.getElementById('btnCancelPlanModal').addEventListener('click', closePlanModal);
+      document.getElementById('inputWeekDate').addEventListener('change', updateModalWeekPreview);
+
+      document.getElementById('inputFlexibleWeek').addEventListener('change', (e) => {
+        toggleFlexibleDaysUI(e.target.checked);
+        document.getElementById('daysValidationError').classList.add('hidden');
+      });
+
+      document.getElementById('planForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const isFlexible = document.getElementById('inputFlexibleWeek').checked;
+        const selectedDays = Array.from(
+          document.querySelectorAll('input[name="planDay"]:checked')
+        ).map((cb) => cb.value);
+
+        if (!isFlexible && selectedDays.length === 0) {
+          document.getElementById('daysValidationError').classList.remove('hidden');
+          return;
+        }
+        document.getElementById('daysValidationError').classList.add('hidden');
+
+        const rawDate = document.getElementById('inputWeekDate').value;
+        const weekStart = toISODateString(getMondayOfDate(rawDate));
+        const existingId = document.getElementById('planId').value || null;
+
+        const payload = {
+          staffName: document.getElementById('inputStaffName').value.trim(),
+          position: document.getElementById('inputPosition').value,
+          weekStart,
+          isFlexible,
+          days: isFlexible ? [] : selectedDays,
+          title: document.getElementById('inputTitle').value.trim(),
+          details: document.getElementById('inputDetails').value.trim(),
+          priority: document.getElementById('inputPriority').value,
+          status: document.getElementById('inputStatus').value
+        };
+
+        closePlanModal();
+        await saveWeeklyPlan(payload, existingId);
+      });
+
+      // Profile & Auth Modal Events
+      document.getElementById('btnCloseProfileModal').addEventListener('click', closeProfileModal);
+      document.getElementById('btnCancelProfileModal').addEventListener('click', closeProfileModal);
+
+      document.getElementById('profileForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('profileNameInput').value;
+        const position = document.getElementById('profilePositionInput').value;
+        closeProfileModal();
+        await saveUserProfile(name, position);
+      });
+
+      document.getElementById('btnGoogleSignIn').addEventListener('click', async () => {
+        if (!isFirebaseReady || !auth) {
+          showToast('Login Google aktif saat terhubung ke server Firebase.', 'warning');
+          return;
+        }
+        try {
+          const provider = new GoogleAuthProvider();
+          await signInWithPopup(auth, provider);
+          showToast('Berhasil masuk dengan Akun Google!');
+        } catch (err) {
+          console.error('Google sign-in error:', err);
+          showToast('Login Google dibatalkan atau tidak tersedia.', 'warning');
+        }
+      });
+
+      document.getElementById('btnGuestReset').addEventListener('click', async () => {
+        if (!isFirebaseReady || !auth) return;
+        try {
+          await signOut(auth);
+          await signInAnonymously(auth);
+          showToast('Beralih ke sesi Tamu/Staff baru.');
+        } catch (err) {
+          console.error('Guest switch error:', err);
+        }
+      });
+
+      // Empty & Sample Seed Buttons
+      document.getElementById('btnEmptyAdd').addEventListener('click', () => openPlanModal());
+      document.getElementById('btnEmptySeed').addEventListener('click', seedSixPositionsSampleData);
+      document.getElementById('btnSeedSampleTop').addEventListener('click', seedSixPositionsSampleData);
+
+      // WhatsApp Recap Copy
+      document.getElementById('btnCopyWhatsApp').addEventListener('click', () => {
+        const recap = buildWhatsAppRecapText();
+        document.getElementById('whatsappRecapTextarea').value = recap;
+        const ok = copyToClipboardSafe(recap);
+        if (ok) {
+          showToast(
+            'Rekap WhatsApp disalin! Siap ditempel ke grup.',
+            'success',
+            'Pratinjau',
+            () => document.getElementById('whatsappModal').classList.remove('hidden')
+          );
+        } else {
+          document.getElementById('whatsappModal').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btnCloseWhatsappTop').addEventListener('click', () => {
+        document.getElementById('whatsappModal').classList.add('hidden');
+      });
+      document.getElementById('btnCloseWhatsappBottom').addEventListener('click', () => {
+        document.getElementById('whatsappModal').classList.add('hidden');
+      });
+      document.getElementById('btnCopyWhatsappAgain').addEventListener('click', () => {
+        const txt = document.getElementById('whatsappRecapTextarea').value;
+        if (copyToClipboardSafe(txt)) {
+          showToast('Teks rekap berhasil disalin ulang!');
+        }
+      });
+
+      // Delete Confirmation Modal
+      document.getElementById('btnCancelDelete').addEventListener('click', closeDeleteModal);
+      document.getElementById('btnConfirmDelete').addEventListener('click', async () => {
+        const id = state.pendingDeleteId;
+        closeDeleteModal();
+        await deletePlanById(id);
+      });
+
+      // Delegated Card & Schedule Click Actions
+      document.body.addEventListener('click', async (e) => {
+        const cycleBtn = e.target.closest('[data-action="cycle-status"]');
+        if (cycleBtn) {
+          e.stopPropagation();
+          await cyclePlanStatus(cycleBtn.dataset.id);
+          return;
+        }
+
+        const addForPosBtn = e.target.closest('[data-action="add-for-position"]');
+        if (addForPosBtn) {
+          openPlanModal(null, addForPosBtn.dataset.position);
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-action="delete-plan"]');
+        if (delBtn) {
+          e.stopPropagation();
+          openDeleteModal(delBtn.dataset.id);
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-action="edit-plan"]');
+        if (editBtn) {
+          const plan = state.plans.find((p) => p.id === editBtn.dataset.id);
+          if (plan) openPlanModal(plan);
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 13. BOOTSTRAP APLIKASI
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', async () => {
+      bindEvents();
+      populateWeekSelector();
+
+      if (isFirebaseReady && auth) {
+        onAuthStateChanged(auth, async (user) => {
+          if (user) {
+            state.user = user;
+            await loadUserProfile(user);
+            subscribeWeeklyPlans();
+          }
+        });
+        await initAuthentication();
+      } else {
+        await initAuthentication();
+      }
+    });
+  </script>
+</body>
+</html>
